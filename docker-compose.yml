@@ -1,0 +1,13 @@
+services:
+  churn-app:
+    build: .
+    container_name: churn-app
+    ports: ["4000:4000"]
+    environment:
+      PORT: "4000"
+      DATABASE_PATH: /data/churn.db
+      MAX_UPLOAD_MB: "5"
+    volumes: ["churn-data:/data"]
+    restart: unless-stopped
+volumes:
+  churn-data:
